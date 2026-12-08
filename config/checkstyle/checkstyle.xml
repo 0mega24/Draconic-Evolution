@@ -1,4 +1,6 @@
 <?xml version="1.0"?>
+<!-- Copyright (c) 2026 Sean Lidy (0mega24 / omega24) -->
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 <!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN" "https://checkstyle.org/dtds/configuration_1_3.dtd">
 <!-- Pattern rules only. Layout (whitespace, indent, line length) belongs to google-java-format. -->
 <module name="Checker">

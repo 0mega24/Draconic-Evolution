@@ -1,9 +1,11 @@
 <?xml version="1.0"?>
-<ruleset name="draconic-evolution"
+<!-- Copyright (c) 2026 Sean Lidy (0mega24 / omega24) -->
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
+<ruleset name="mortar"
          xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
-    <description>Curated PMD rules: real bugs, no style rules. Each rule is named.</description>
+    <description>Curated PMD rules from 0mega24/Draconic-Evolution, for PMD 7: real bugs, no style rules.</description>
 
     <!-- errorprone -->
     <rule ref="category/java/errorprone.xml/AvoidBranchingStatementAsLastInLoop"/>
@@ -26,7 +28,7 @@
     <rule ref="category/java/errorprone.xml/UnconditionalIfStatement"/>
     <rule ref="category/java/errorprone.xml/UnnecessaryConversionTemporary"/>
     <rule ref="category/java/errorprone.xml/UnusedNullCheckInEquals"/>
-    <rule ref="category/java/errorprone.xml/UselessOperationOnImmutable"/>
+    <rule ref="category/java/errorprone.xml/UselessPureMethodCall"/>
     <rule ref="category/java/errorprone.xml/UseEqualsToCompareStrings"/>
     <rule ref="category/java/errorprone.xml/CloseResource"/>
     <rule ref="category/java/errorprone.xml/ImplicitSwitchFallThrough"/>
@@ -40,9 +42,23 @@
     <rule ref="category/java/bestpractices.xml/PreserveStackTrace"/>
     <rule ref="category/java/bestpractices.xml/UnusedLocalVariable"/>
     <rule ref="category/java/bestpractices.xml/UnusedPrivateField"/>
-    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod"/>
+    <!-- Mixin and MixinExtras call their handlers and fix the parameter lists: skip methods with an annotation
+         imported from org.spongepowered.asm.mixin or com.llamalad7.mixinextras (both rules below). -->
+    <rule ref="category/java/bestpractices.xml/UnusedPrivateMethod">
+        <properties>
+            <property name="violationSuppressXPath" value="ancestor-or-self::MethodDeclaration[ModifierList/Annotation/@SimpleName =
+                    //ImportDeclaration[starts-with(@ImportedName, 'org.spongepowered.asm.mixin.')
+                        or starts-with(@ImportedName, 'com.llamalad7.mixinextras.')]/@ImportedSimpleName]"/>
+        </properties>
+    </rule>
     <rule ref="category/java/bestpractices.xml/ForLoopCanBeForeach"/>
-    <rule ref="category/java/bestpractices.xml/UnusedFormalParameter"/>
+    <rule ref="category/java/bestpractices.xml/UnusedFormalParameter">
+        <properties>
+            <property name="violationSuppressXPath" value="ancestor-or-self::MethodDeclaration[ModifierList/Annotation/@SimpleName =
+                    //ImportDeclaration[starts-with(@ImportedName, 'org.spongepowered.asm.mixin.')
+                        or starts-with(@ImportedName, 'com.llamalad7.mixinextras.')]/@ImportedSimpleName]"/>
+        </properties>
+    </rule>
     <rule ref="category/java/bestpractices.xml/AvoidReassigningLoopVariables"/>
     <rule ref="category/java/bestpractices.xml/UseCollectionIsEmpty"/>
 
