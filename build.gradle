@@ -192,6 +192,8 @@ configurations {
 dependencies {
     // 1.7 is the last release that runs on Java 8.
     googleJavaFormat 'com.google.googlejavaformat:google-java-format:1.7'
+    // Gradle 4.10 knows only PMD 6; PMD 7 moved the Ant task into pmd-ant.
+    pmd 'net.sourceforge.pmd:pmd-ant:7.17.0', 'net.sourceforge.pmd:pmd-java:7.17.0'
 }
 
 def formatSources = fileTree('src') { include '**/*.java' }
@@ -217,18 +219,20 @@ task formatCheck(type: JavaExec) {
     }
 }
 
+// The rule files are copies of mortar's (make sync-lint). Checkstyle 9.3 is the last release that
+// runs on Java 8.
 checkstyle {
-    toolVersion = '8.45.1'
+    toolVersion = '9.3'
     configDir = file('config/checkstyle')
     configFile = file('config/checkstyle/checkstyle.xml')
     maxWarnings = 0
 }
 
 pmd {
-    toolVersion = '6.55.0'
+    toolVersion = '7.17.0'
     ruleSets = []
-    ruleSetFiles = files('config/pmd/ruleset.xml')
-    // PMD 6 has no baseline file. Report only, until the existing findings are fixed.
+    ruleSetFiles = files('config/pmd/pmd.xml')
+    // PMD has no baseline file. Report only, until the existing findings are fixed.
     ignoreFailures = true
 }
 

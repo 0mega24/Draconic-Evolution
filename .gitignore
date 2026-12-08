@@ -22,9 +22,13 @@
 !Change Log.txt
 !VERSION.txt
 !curse_upload.json
+!AGENTS.md
+!CLAUDE.md
+!Makefile
 
 # Other Important Folders
 !src/
+!docs/
 
 # Lint config and CI
 !config/
